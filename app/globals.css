@@ -1,36 +1,74 @@
-
 @import "tailwindcss";
 
 body {
-  background: #ffffff;
+  background: #fcfcfd;
   color: #0f172a;
+  font-size: 16px;
 }
 
 ::selection {
-  background: rgba(99, 102, 241, 0.18);
-}
-
-.bg-dot-grid {
-  background-image: radial-gradient(circle, #d1d5db 1px, transparent 1px);
-  background-size: 22px 22px;
-}
-
-.fade-in {
-  animation: fadeIn 0.35s ease-out;
-}
-
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(4px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  background: rgba(15, 23, 42, 0.08);
 }
 
 .bg-grain {
-  opacity: 0.035;
+  opacity: 0.025;
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+}
+
+/* Full-page gradient, pre-compare */
+.hero-mesh {
+  background:
+    radial-gradient(ellipse 70% 60% at 10% 15%, rgba(248, 203, 70, 0.30), transparent 60%),
+    radial-gradient(ellipse 65% 55% at 90% 5%, rgba(139, 31, 224, 0.26), transparent 60%),
+    radial-gradient(ellipse 60% 60% at 50% 50%, rgba(252, 128, 25, 0.18), transparent 65%),
+    radial-gradient(ellipse 55% 55% at 25% 90%, rgba(99, 102, 241, 0.16), transparent 65%),
+    radial-gradient(ellipse 50% 50% at 80% 95%, rgba(248, 203, 70, 0.14), transparent 65%);
+}
+
+/* Softer, single-tint gradient for the results screen */
+.result-mesh {
+  background: radial-gradient(ellipse 80% 60% at 50% 0%, var(--tint-color, transparent) 0%, transparent 70%);
+  opacity: 0.06;
+}
+
+.fade-in {
+  animation: fadeIn 0.22s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.collapse-in {
+  animation: collapseIn 0.22s ease-out;
+}
+
+@keyframes collapseIn {
+  from { max-height: 0; opacity: 0; }
+  to { max-height: 600px; opacity: 1; }
+}
+
+.crossfade {
+  animation: crossfade 0.4s ease-out;
+}
+
+@keyframes crossfade {
+  from { opacity: 0; transform: translateY(2px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-pop-in {
+  animation: popIn 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: translateY(-40px) scale(0.88) rotate(2deg);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1) rotate(2deg);
+  }
 }
